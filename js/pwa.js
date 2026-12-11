@@ -71,3 +71,10 @@ function installCardHtml() {
 }
 
 document.addEventListener('click', e => { if (e.target.closest('[data-act="install"]')) installApp(); });
+
+/* Keep sticky panels just below the header, whatever its height on this screen */
+(function trackTopbar() {
+  const bar = document.querySelector('.topbar');
+  if (!bar || !('ResizeObserver' in window)) return;
+  new ResizeObserver(() => document.documentElement.style.setProperty('--topbar-h', bar.offsetHeight + 'px')).observe(bar);
+})();

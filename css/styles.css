@@ -1114,3 +1114,21 @@ body.vc-open { overflow: hidden; }
 .vc-foot small { color: var(--muted); font-size: 11.5px; flex: 1; min-width: 220px; }
 .vc-speak { font-size: 13px; display: flex; gap: 6px; align-items: center; cursor: pointer; }
 @media (max-width: 680px) { .vc-overlay { padding: 0; grid-template-columns: minmax(0, 1fr); align-items: stretch; } .vc-ask .btn { white-space: nowrap; } .vc-card { max-height: none; height: 100%; border-radius: 0; padding: 16px 14px 10px; } .vc-more { padding-left: 12px; } .vc-ask .btn { padding-inline: 12px; } }
+
+/* ---------- Header: tabs always get their own row (8 tabs never fit beside the logo and buttons) ---------- */
+.topbar-inner { flex-wrap: wrap; row-gap: 8px; }
+.brand { margin-right: auto; }
+.install-btn, .voice-btn, .lang-btn, .profile-btn { order: 2; margin-left: 0 !important; }
+.tabs { order: 3; flex-basis: 100%; justify-content: center; overflow-x: auto; scrollbar-width: none; }
+.tabs::-webkit-scrollbar { display: none; }
+@media (max-width: 1100px) { .tabs { justify-content: flex-start; } }
+.toolbar { top: var(--topbar-h, 123px); }
+.n-card { scroll-margin-top: calc(var(--topbar-h, 123px) + 90px); }
+.dish-left, .pl-left { top: calc(var(--topbar-h, 123px) + 16px); }
+.pl-left { max-height: calc(100vh - var(--topbar-h, 123px) - 32px); }
+@media (max-width: 680px) {
+  .profile-btn .pt, .profile-btn .chev { display: none; }
+  .profile-btn { padding: 4px; max-width: none; }
+  .brand-text b, .brand-text em { font-size: 17px; }
+  .brand { gap: 8px; }
+}
