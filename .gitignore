@@ -1,3 +1,14 @@
 .claude/settings.local.json
 Thumbs.db
 desktop.ini
+
+# Android signing key and build output (never commit or publish the key)
+*.keystore
+*.jks
+android/app/build/
+android/build/
+android/.gradle/
+android/*.apk
+android/*.aab
+android/*.idsig
+android/local.properties
