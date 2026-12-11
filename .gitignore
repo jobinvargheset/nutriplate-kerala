@@ -12,3 +12,9 @@ android/*.apk
 android/*.aab
 android/*.idsig
 android/local.properties
+
+# Windows app: downloaded tools, copied web files and built installers
+desktop/node_modules/
+desktop/web/
+desktop/dist/
+desktop/.cache/
